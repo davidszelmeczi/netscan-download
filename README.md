@@ -11,13 +11,16 @@ Kildekoden ligger i et privat repo. Her ligger kun de udgivne filer, så kundesc
 | `NetScan.exe` | Grafisk program. Dobbeltklik for at starte. |
 | `netscan-cli.exe` | Kommandolinje. Bruges af kundescanning-scripts. |
 | `NetScan-Kundescanning-TeamViewer.bat` | Script til TeamViewers **Scripts**-menu i en fjernsession |
-| `NetScan-Kundescanning.ps1` | Script til N-able Take Control, N-central og N-sight |
+| `NetScan-Oprydning-TeamViewer.bat` | Sletter kundescanningerne fra kundens PC igen |
+| `NetScan-Kundescanning.ps1` | Script til N-able Take Control, N-central og N-sight (`-Silent`, `-Cleanup`) |
 | `SHA256SUMS.txt` | SHA256-fingeraftryk for filerne |
 
 Ingen af programmerne kræver installation, Npcap eller administratorrettigheder.
 
-## Sikkerhed
+## Sikkerhed og gennemsigtighed
 
-- Scripts henter en **bestemt version** (fx `v0.4.0`) og **afviser filen**, hvis dens SHA256-fingeraftryk ikke er præcis det, der står i scriptet.
-- Kundescanningen gemmes lokalt på kundens PC (`C:\ProgramData\NetScan\Kundescanninger`). Intet sendes nogen steder hen. Teknikeren henter filen med fjernværktøjets filoverførsel.
-- Programmerne er ikke kodesignerede, så Windows SmartScreen kan advare første gang.
+- **Samtykke:** brugeren ved PC'en bliver spurgt i en pop-up (Ja/Nej) før scanningen. Standardknappen er "Nej", og uden svar inden 2 minutter afvises scanningen. Scanninger uden pop-up kræver et bevidst `-Silent` og registreres som sådan.
+- **Logning:** start, afslutning, afvisning og oprydning skrives i Windows' hændelseslog (Program-loggen, kilde "NetScan").
+- **Data bliver på PC'en:** kundescanningen gemmes lokalt (`C:\ProgramData\NetScan\Kundescanninger`), og kun administratorer og den, der kørte scanningen, kan læse filen. Intet sendes nogen steder hen. Teknikeren henter filen med fjernværktøjets filoverførsel og rydder op bagefter.
+- **Integritet:** scripts henter en **bestemt version** (fx `v0.5.0`) og **afviser filen**, hvis dens SHA256-fingeraftryk ikke er præcis det, der står i scriptet.
+- **Ikke kodesigneret:** programmerne er ikke kodesignerede, så Windows SmartScreen og antivirus/EDR kan advare.
